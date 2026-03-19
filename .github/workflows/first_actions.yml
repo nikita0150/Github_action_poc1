@@ -1,14 +1,16 @@
-name: My First POC
+name: Node POC
 
 on: [push]
 
 jobs:
-  hello-job:
+  run-node:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print message
-        run: echo "Hello! My first GitHub Action is running 🚀"
+      - uses: actions/checkout@v4
 
-      - name: Show date
-        run: date
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - run: node index.js
